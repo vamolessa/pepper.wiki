@@ -1,5 +1,3 @@
-# modes
-
 ### !!! UNDER CONSTRUCTION! These may change at any time !!!
 
 ## normal mode
