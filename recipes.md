@@ -25,7 +25,7 @@ when calling a function from another script. It's best to always save the result
 Also, lua modules are available too so you can `require` modules in your system.
 
 ## simple keybinds
-You can remap keys with the [`keymap`](../scripting#keymap) functions.
+You can remap keys with the [`keymap`](scripting-api-reference#keymap) functions.
 
 With this, you can hit `<c-s>` to save a buffer to a file:
 ```lua
