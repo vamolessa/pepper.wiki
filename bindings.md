@@ -113,4 +113,4 @@ Insert new text to the current buffer.
 ## script mode
 Perform actions not directly related to editing such as: open/save/close buffer, change settings, execute external programs, etc.
 
-See the [scripting api reference](scripting).
+See the [scripting api reference](scripting-api-reference).
