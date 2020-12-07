@@ -1,4 +1,3 @@
-# recipes
 Here you'll find snippets for common solutions for pepper.
 
 If you want to see an example config folder for pepper, check [my config repository](https://github.com/matheuslessarodrigues/pepper-config).
