@@ -1,6 +1,7 @@
 <!-- {% raw %} -->
 
-Pepper syntaxes are defined minimalistically. That is, it's just a collection of patterns for each token kind.
+Pepper language syntax definitions are minimalistic.
+That is, it's just a collection of patterns for each token kind.
 These token kinds control which theme color to use when rendering that token.
 
 Here's an example of syntax definition for the lua language:
