@@ -1,5 +1,3 @@
-# scripting api reference
-
 ### !!! UNDER CONSTRUCTION! These may change at any time !!!
 
 These are builtin functions that can be used to config, automate and extend the editor.
