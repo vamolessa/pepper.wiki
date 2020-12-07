@@ -1,5 +1,7 @@
 # modes
 
+### !!! UNDER CONSTRUCTION! These may change at any time !!!
+
 ## normal mode
 This is the main mode from where you can interact with the editor.
 It's probably where you'll be most of the time.
