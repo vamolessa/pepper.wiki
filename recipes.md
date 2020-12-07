@@ -40,7 +40,7 @@ When a new buffer is loaded or saved with a new path, its path is checked agains
 for supported languages and, if it matches, it then loads the file `<script-name>.lua` that should contain configurations
 specific to that language. Feel free to change the supported language list!
 
-For more details on how to define a language syntax, check the [syntax definition page](../syntax).
+For more details on how to define a language syntax, check the [syntax definition page](language-syntax-definitions).
 
 ```lua
 local directory = script.directory(); -- remembers the directory from where this very script as loaded
@@ -79,7 +79,7 @@ end)
 While in normal mode, you'll be able to enter 'run shell command' mode by pressing `!`.
 Their output will be printed to the status bar.
 
-**NOTE**: this requires a bash script interpreter. On windows, I use `ash` that comes in busybox.
+**NOTE**: this requires a bash script interpreter. On windows, I use `ash` that comes in [busybox](https://frippery.org/busybox/).
 
 ```lua
 function run_shell()
@@ -96,11 +96,11 @@ end
 keymap.normal("!", ":run_shell<enter>")
 ```
 
-## simple fzf integration (windows)
+## simple [fzf](https://github.com/junegunn/fzf) integration (windows)
 This uses `conhost` to launch a new window with fzf which then tells the focused pepper client which file to open.
 While in normal mode, you can launch fzf picker with `<c-o>`.
 
-**NOTE**: this snippet also requires `fd` to list files and `xargs` to correctly supply pepper with the correct cli arguments.
+**NOTE**: this snippet also requires [`fd`](https://github.com/sharkdp/fd) to list files and `xargs` to correctly supply pepper with the correct cli arguments.
 This will be better once Windows Terminal has support for communicating with already running instances.
 
 ```lua
@@ -115,7 +115,7 @@ keymap.normal("<c-o>", ":fzf()<enter>")
 ```
 
 ## simple find file (no fzf)
-This uses `fd` to feed file names to the picker ui which then will let you choose a file to open.
+This uses [`fd`](https://github.com/sharkdp/fd) to feed file names to the picker ui which then will let you choose a file to open.
 While in normal mode, you can find files with `<c-o>`.
 
 ```lua
@@ -147,7 +147,7 @@ end
 keymap.normal("<c-o>", ":find_file()<enter>")
 ```
 
-## simple ripgrep integration
+## simple [ripgrep](https://github.com/BurntSushi/ripgrep) integration
 While in normal mode, open a find in workspace readline prompt with `<c-f>` which will feed
 into ripgrep. Then its find results will be shown in a picker prompt. Selecting a find entry
 will take you to that file and line location.
