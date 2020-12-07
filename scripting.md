@@ -1,4 +1,4 @@
-# scripting api
+# scripting api reference
 
 ### !!! UNDER CONSTRUCTION! These may change at any time !!!
 
