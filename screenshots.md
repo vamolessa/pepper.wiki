@@ -1,13 +1,13 @@
-![main screenshot](https://matheuslessarodrigues.github.io/pepper/assets/screenshots/main.png)
+![main screenshot](https://matheuslessarodrigues.github.io/pepper/.github/screenshots/main.png)
 
-![selections](https://matheuslessarodrigues.github.io/pepper/assets/screenshots/selections.gif)
+![selections](https://matheuslessarodrigues.github.io/pepper/.github/screenshots/selections.gif)
 
-![occurrences](https://matheuslessarodrigues.github.io/pepper/assets/screenshots/occurrences.gif)
+![occurrences](https://matheuslessarodrigues.github.io/pepper/.github/screenshots/occurrences.gif)
 
-![macros](https://matheuslessarodrigues.github.io/pepper/assets/screenshots/macros.gif)
+![macros](https://matheuslessarodrigues.github.io/pepper/.github/screenshots/macros.gif)
 
-![script](https://matheuslessarodrigues.github.io/pepper/assets/screenshots/script.gif)
+![script](https://matheuslessarodrigues.github.io/pepper/.github/screenshots/script.gif)
 
-![api](https://matheuslessarodrigues.github.io/pepper/assets/screenshots/api.gif)
+![api](https://matheuslessarodrigues.github.io/pepper/.github/screenshots/api.gif)
 
-![commands](https://matheuslessarodrigues.github.io/pepper/assets/screenshots/commands.gif)
+![commands](https://matheuslessarodrigues.github.io/.github/assets/screenshots/commands.gif)
