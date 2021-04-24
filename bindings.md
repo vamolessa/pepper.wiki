@@ -11,21 +11,30 @@ It's also from where you do most of code navigation and seleciton manipulation.
 | keys | action |
 | --- | --- |
 | `h`, `j`, `k`, `l` | move cursors |
-| `w`, `b` | move cursors by word |
+| `w`, `b` | move cursors forward/back by word |
 | `n`, `p` | move main cursor to next/previous search match |
 | `N`, `P` | add cursor to the next/previous search match if inside a search range or make a new one  |
-| `<c-n>`, `<c-p>` | go to next/previous cursor positions in history |
+| `<c-n>`, `<c-p>` | go to next/previous cursor position in history |
 | `gg` | go to line |
-| `gh`, `gl`, `gi` | move cursors to first, last and first non-blank columns |
+| `gh`, `gl`, `gi` | move cursors to first/last/first-non-blank columns |
 | `gj`, `gk` | move cursors to first/last line |
 | `gm` | move cursors to matching bracket |
-| `gb` | fuzzy pick from all opened buffers |
-| `f<char>`, `F<char>` | move cursors to next/previous `<char>` (inclusive) |
-| `t<char>`, `T<char>` | move cursors to next/previous `<char>` (exclusive) |
-| `;`, `,` | repeat last find char in forward/backward mode |
+| `go` | fuzzy pick from all loaded buffers |
+| `gb` | open previous buffer (if any) |
+| `GB` | open the buffer that is open in the previously focused client, then that client opens its previous buffer |
+| `gf` | if the filepath under the cursor exists, open it as a buffer |
+| `]]<char>`, `[[<char>` | move cursors to next/previous `<char>` (inclusive) |
+| `][<char>`, `[]<char>` | move cursors to next/previous `<char>` (exclusive) |
+| `}`, `{` | repeat last find char in forward/backward mode |
 | `<c-d>`, `<c-u>` | move cursors half page down/up |
+| `<c-j>`, `<c-k>` | move cursors to next/previous blank line |
 | `s` | enter search mode |
 | `zz`, `zj`, `zk` | scroll to center main cursor or frame the main cursor on the bottom/top of screen |
+| `q<char>` | begin recording macro to register `<char>` |
+| `Q<char>` | executes keys recorded in register `<char>` |
+| `rn`, `rp` | move to next/previous diagnostic (require a running lsp server) |
+
+**NOTE**: the register `a` always contains auto recorded keys.
 
 ### text-object
 
@@ -46,6 +55,8 @@ It's also from where you do most of code navigation and seleciton manipulation.
 | --- | --- |
 | `v` | toggle selection mode |
 | `V` | expand selections to either start or end of lines depending on their orientation |
+| `cv` | force enter selection mode |
+| `CV` | force exit selection mode |
 
 ### cursor manipulation
 
@@ -53,7 +64,6 @@ It's also from where you do most of code navigation and seleciton manipulation.
 | --- | --- |
 | `cc` | splits all selection in lines |
 | `cd` | clear all extra cursors and keep only the main cursor |
-| `cv` | exit selection mode |
 | `co` | swap the anchor and position of all cursors |
 | `cj`, `ck` | add a new cursor to the line bellow/above the bottom/top cursor |
 | `cn`, `cp` | set next/previous cursor as main cursor |
@@ -61,6 +71,8 @@ It's also from where you do most of code navigation and seleciton manipulation.
 | `cS`, `CS` | search inside selections and remove those ranges |
 | `cf` | filter selections and keep the ones that contains the search |
 | `cF`, `CF` | search inside selections and remove those ranges |
+
+# builtin bindings
 
 | binding | expands to | action |
 | --- | --- | --- |
@@ -75,10 +87,8 @@ It's also from where you do most of code navigation and seleciton manipulation.
 | `<`, `>` | indent/dedent selected lines |
 | `y` | copy selected text to clipboard |
 | `Y` | delete selected text and paste from clipboard |
+| `<c-y><char>` | delete selected text and paste what is on register `<char>` |
 | `u`, `U` | undo/redo |
-
-** for now copy/paste (`y` and `Y`) is disabled because I could not build it on linux because of a missing X11 dependency there.
-My solution, for now, is to call the platform's own `clip` program. On windows, I use my own [clipboard interface](https://github.com/matheuslessarodrigues/copycat).
 
 | binding | expands to | action |
 | --- | --- | --- |
@@ -86,11 +96,11 @@ My solution, for now, is to call the platform's own `clip` program. On windows, 
 | `<o>`, `<O>` | `dgli<enter>`, `dgii<enter><up>` | create an empty line bellow/above each cursor and enter insert mode |
 | `J` | `djgivkgli<space><esc>` | join one line bellow each cursor |
 
-### scripting
+### command mode
 
 | keys | action |
 | --- | --- |
-| `:` | enter script mode |
+| `:` | enter command mode |
 
 ## insert mode
 Insert new text to the current buffer.
@@ -99,7 +109,7 @@ Insert new text to the current buffer.
 | --- | --- |
 | `<esc>` | enter normal mode |
 | `<left>`, `<down>`, `<up>`, `<right>` | move cursors |
-| `<char>` | insert char |
+| `<char>` | insert `<char>` to the left of every cursor |
 | `<backspace>`, `<delete>` | delete char backward/forward |
 | `<c-w>` | delete word backward |
 | `<c-n>`, `<c-p>` | apply next/previous completion |
