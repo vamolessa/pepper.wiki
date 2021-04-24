@@ -21,7 +21,7 @@ It's also from where you do most of code navigation and seleciton manipulation.
 | `gm` | move cursors to matching bracket |
 | `go` | fuzzy pick from all loaded buffers |
 | `gb` | open previous buffer (if any) |
-| `GB` | open the buffer that is open in the previously focused client, then that client opens its previous buffer |
+| `gB`, `GB` | open the buffer that is open in the previously focused client, then that client opens its previous buffer |
 | `gf` | if the filepath under the cursor exists, open it as a buffer |
 | `]]<char>`, `[[<char>` | move cursors to next/previous `<char>` (inclusive) |
 | `][<char>`, `[]<char>` | move cursors to next/previous `<char>` (exclusive) |
@@ -32,9 +32,9 @@ It's also from where you do most of code navigation and seleciton manipulation.
 | `zz`, `zj`, `zk` | scroll to center main cursor or frame the main cursor on the bottom/top of screen |
 | `q<char>` | begin recording macro to register `<char>` |
 | `Q<char>` | executes keys recorded in register `<char>` |
-| `rn`, `rp` | move to next/previous diagnostic (require a running lsp server) |
+| `rn`, `rp` | move to next/previous diagnostic (requires a running lsp server) |
 
-**NOTE**: the register `a` always contains auto recorded keys.
+**NOTE**: the register `a` always contains the last selection+edit keys.
 
 ### text-object
 
@@ -56,7 +56,7 @@ It's also from where you do most of code navigation and seleciton manipulation.
 | `v` | toggle selection mode |
 | `V` | expand selections to either start or end of lines depending on their orientation |
 | `cv` | force enter selection mode |
-| `CV` | force exit selection mode |
+| `cV`, `CV` | force exit selection mode |
 
 ### cursor manipulation
 
@@ -72,11 +72,11 @@ It's also from where you do most of code navigation and seleciton manipulation.
 | `cf` | filter selections and keep the ones that contains the search |
 | `cF`, `CF` | search inside selections and remove those ranges |
 
-# builtin bindings
-
 | binding | expands to | action |
 | --- | --- | --- |
-| `<esc>`, `<c-c>` | `<esc>c0cv/<esc>` | keep only main cursor, remove selections, exit selection mode and clears search highlight |
+| `<esc>`, `<c-c>` | `cdcVs<esc>` | keep only main cursor, remove selections, exit selection mode and clears search highlight |
+| `.` | `Qa` | executes auto recorded macro |
+| `K` | `: lsp-hover<enter>` | display hover information (requires a running lsp server) |
 
 ### editing
 
@@ -93,7 +93,7 @@ It's also from where you do most of code navigation and seleciton manipulation.
 | binding | expands to | action |
 | --- | --- | --- |
 | `I`, `<c-i>`, | `dgii`, `dgli` | move cursors to first non-blank/last column and enter insert mode |
-| `<o>`, `<O>` | `dgli<enter>`, `dgii<enter><up>` | create an empty line bellow/above each cursor and enter insert mode |
+| `o`, `O` | `dgli<enter>`, `dgii<enter><up>` | create an empty line bellow/above each cursor and enter insert mode |
 | `J` | `djgivkgli<space><esc>` | join one line bellow each cursor |
 
 ### command mode
