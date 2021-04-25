@@ -1,14 +1,52 @@
-### !!! UNDER CONSTRUCTION! These may change at any time !!!
+These are builtin commands that can be used to interact with the editor besides its main code editing features.
+Keep in mind that some of these commands are intended for interactive use and some others for use in configuration files.
 
-These are builtin functions that can be used to config, automate and extend the editor.
-Also, parameterless functions can be called without parenthesis if they're the sole expression being evaluated in script mode
-(e.g. if you write `client.quit` it will be called as if you typed the trailing `()`).
+### `help`
+Prints help about `<command-name>`.
+If <command-name> is not present, prints the name of all commands available.
+- alias: `h`
+- usage: `help [<command>]`
 
-If a parameter type ends with a `?`, it means that it is optional.
-If a return type ends with a `?`, it means that it may be `nil`.
+### `try`
+Try executing commands without propagating errors.
+Then optionally executes commands if there was an error.
+- usage: `try { <commands...> } [catch { <commands...> }]`
 
-If a function has an alias, it means that it can be invoked by that name with the same parameters
-however without any namespace prefix.
+### `macro`
+Defines a new macro command.
+- usage: `macro [<flags>] <name> <param-names...> { <commands> }`
+- flags:
+  - `-help=<help-text>` : the help text that shows when using `help` on this command
+  - `-hidden` : whether this command is shown in completions or not
+
+### `request` (TODO)
+
+### `spawn`
+Spawns a new process and then optionally executes commands on its output.
+Those commands will be executed on every splitted output if `-split-on-byte` is set
+or on its etirety when the process exits otherwise.
+`<output-var-name>` will be replaced in `<commands-on-output>` with the process' output.
+- usage: `spawn [<flags>] <spawn-command> [<output-var-name> <commands-on-output>]`
+- flags:
+  - `-input=<text>` : sends `<text>` to the stdin
+  - `-env=<vars>` : sets environment variables in the form `VAR=<value> VAR=<value>...`
+  - `-split-on-byte=<number>` : splits process output at every <number> byte
+
+### `replace-with-text`
+Replace each cursor selection with text.
+- usage: `replace-with-text <text>`
+
+### `replace-with-output`
+Replace each cursor selection with command output.
+- usage: `replace-with-output [<flags>] <command>`
+- flags:
+  - `-pipe` : also pipes selected text to command's input
+  - `-env=<vars>` : sets environment variables in the form VAR=<value> VAR=<value>...
+  - `-split-on-byte=<number>` : splits output at every <number> byte
+
+
+----
+# OLD
 
 ## client
 
