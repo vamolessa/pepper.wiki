@@ -77,6 +77,12 @@ It's also from where you do most of code navigation and seleciton manipulation.
 | `<esc>`, `<c-c>` | `cdcVs<esc>` | keep only main cursor, remove selections, exit selection mode and clears search highlight |
 | `.` | `Qa` | executes auto recorded macro |
 | `K` | `: lsp-hover<enter>` | display hover information (requires a running lsp server) |
+| `gd` | `: lsp-definition<enter>` | jumps to where the symbol under the cursor is defined (requires a running lsp server) |
+| `gr` | `: lsp-references -context=2<enter>` | lists all references of the symbol under the cursor with 2 lines of context (requires a running lsp server) |
+| `gs` | `: lsp-document-symbols<enter>` | lists all symbols in the buffer (requires a running lsp server) |
+| `rr` | `: lsp-rename<enter>` | rename the symbol under the cursor (requires a running lsp server) |
+| `ra` | `: lsp-code-action<enter>` | suggests possible refactors for the region under the cursor (requires a running lsp server) |
+| `rf` | `: lsp-format<enter>` | auto-format the buffer's content (requires a running lsp server) |
 
 ### editing
 
@@ -96,12 +102,6 @@ It's also from where you do most of code navigation and seleciton manipulation.
 | `o`, `O` | `dgli<enter>`, `dgii<enter><up>` | create an empty line bellow/above each cursor and enter insert mode |
 | `J` | `djgivkgli<space><esc>` | join one line bellow each cursor |
 
-### command mode
-
-| keys | action |
-| --- | --- |
-| `:` | enter command mode |
-
 ## insert mode
 Insert new text to the current buffer.
 
@@ -120,7 +120,13 @@ Insert new text to the current buffer.
 | `<c-h>` | `<backspace>` | delete char backward |
 | `<c-m>` | `<enter>` | insert line break |
 
-## script mode
+## command mode
 Perform actions not directly related to editing such as: open/save/close buffer, change settings, execute external programs, etc.
+In order to enter command mode, type `:` while in normal mode.
 
-See the [scripting api reference](scripting-api-reference).
+When the input is empty, you can navigate through history with `<c-n>` and `<c-p>`.
+**NOTE**: if a command starts with a space, it will not be recorded to the command history.
+
+Also, `<c-n>` and `<c-p>` will choose from the autocomplete entries.
+
+See the [command reference](command-reference).
