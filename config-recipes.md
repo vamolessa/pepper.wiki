@@ -30,7 +30,7 @@ try {
 }
 ```
 
-## simple keybinds
+## simple keybindings
 You can remap keys with the [`keymap`](command-reference#map) command.
 
 With this, you can hit `<c-s>` to save a buffer to a file:
@@ -70,8 +70,8 @@ macro fuzzy-open-file {
 map -normal <c-o> :<space>fuzzy-open-file<enter>
 ```
 
-## simple [ripgrep](https://github.com/BurntSushi/ripgrep) integration
-This defines a macro command that will invoke ripgrep and then display its results in a new buffer
+## simple grep
+This defines a macro command that will invoke [ripgrep](https://github.com/BurntSushi/ripgrep) and then display its results in a new buffer
 from where you can jump to the found locations.
 
 You can use it like `:rg MyStruct` and a buffer will open with all the results.
