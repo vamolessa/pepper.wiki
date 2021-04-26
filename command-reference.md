@@ -92,7 +92,7 @@ Prints arguments to the status bar.
 Loads a source file and execute its commands.
 - usage: `source [<flags>] <path>`
 - flags:
-  - `-relative-to-current-dir` : interprets `<path>` as relative to the editor's current directory
+  - `-project` : interprets `<path>` as relative to the editor's current directory (usually a project folder)
 
 ## `open`
 Opens a buffer up for editting.
