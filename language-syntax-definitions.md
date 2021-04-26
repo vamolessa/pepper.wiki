@@ -17,6 +17,8 @@ syntax "**/*.rs" {
 }
 ```
 
+You can see a full example of language definitions that I use in [my pepper config repository](https://github.com/vamolessa/pepper-config/tree/master/langs).
+
 Note that it's not possible to break a pattern in multiple lines and a new syntax definition is loaded,
 the token pattern priorities are always:
 - keywords
