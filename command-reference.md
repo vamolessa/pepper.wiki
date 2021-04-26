@@ -274,25 +274,3 @@ optionally filtered by a query.
 ## `lsp-format`
 Format a buffer using the lsp server.
 - usage: `lsp-format`
-
-
-
-----
-# OLD
-
-
-## registers
-
-`registers` is a global object containing all editor registers values.
-Registers are strings that are shared between the editor and the user.
-`registers` is indexed by the register names which is a single lowercase letter string (that is `[a-z]`).
-
-Here are some special registers:
-
-register name | doc
---- | ---
-`a` | Auto macro register. It contains the recorded keys for the macro that replays when you normaly press `.`
-`k` | Key queue register. If you set this register with keys, they will be played as soon as you leave script mode
-`s` | Search register. It contains the pattern of the last search performed. Setting it will perform a new search the next time you try to move to next search result
-
-Note that when you record a macro, it will be store on the register of the key you press after `q`.
