@@ -151,9 +151,39 @@ With '!' will discard any unsaved changes.
 Accesses an editor config.
 - usage: `config <key> [<value>]`
 
+key | type | doc
+--- | --- | ---
+`tab_size` | `integer` | size of a tab relative to space
+`indent_with_tabs` | `bool` | if false, the editor will indent with `tab_size` spaces
+`visual_empty` | `char` | the character that will be drawn to indicate end of buffer
+`visual_space` | `char` | the character that will be drawn in place of spaces
+`visual_tab_first` | `char` | the first character that will be drawn in place of a tab
+`visual_tab_repeat` | `char` | the character that will be drawn repeatedly in place of a tab until we read a tab stop
+`completion_min_len` | `integer` | min number of bytes before auto completion is triggered
+`picker_max_height` | `integer` | max number of lines that are shown at a time when a picker ui is opened
+
 ## `color`
 Accesses an editor theme color.
 - usage: `color <key> [<value>]`
+
+key |  doc
+--- | ---
+`background` | The color displayed behind the characters on the screen
+`highlight` | The color of search highlights that appear behind search matches. Also the cursor color while in insert mode
+`statusbar_active_background` | The background color for the focused client's statusbar
+`statusbar_inactive_background` | The background color for the unfocused client's statusbar
+`normal_cursor` | The cursor color while in normal mode
+`select_cursor` | The cursor color while in normal mode and selecting text
+`insert_cursor` | The cursor color while in insert mode
+`inactive_cursor` | The cursor color for unfocused clients
+`token_whitespace` | All highlighted `whitespace` tokens have this color
+`token_text` | All highlighted `text` tokens have this color
+`token_comment` | All highlighted `comment` tokens have this color
+`token_keyword` | All highlighted `keyword` tokens have this color
+`token_type` | All highlighted `type` tokens have this color
+`token_symbol` | All highlighted `symbol` tokens have this color
+`token_string` | All highlighted `string` tokens have this color
+`token_literal` | All highlighted `literal` tokens have this color
 
 ## `syntax`
 Creates a syntax definition from patterns for files that match a glob.
@@ -175,6 +205,13 @@ Creates a keyboard mapping for an editor mode.
 ## `register`
 Accesses an editor register.
 - usage: `register <key> [<value>]`
+
+register name | doc
+--- | ---
+`a` | Auto macro register. It contains the recorded keys from the last selection+edit action in normal mode
+`s` | Search register. It contains the pattern of the last search performed. Setting it will perform a new search the next time you try to move to next search result
+
+**NOTE**: when you record a macro, the recorded keys will be stored on the register of the key you press after `q`.
 
 ## `lsp`
 Automatically starts a lsp server when a buffer matching a glob is opened.
@@ -243,75 +280,6 @@ Format a buffer using the lsp server.
 ----
 # OLD
 
-
-## keymap
-
-#### `keymap.normal(from: string, to: string)`
-Maps keys in `from` to keys in `to` when in normal mode.
-
-#### `keymap.insert(from: string, to: string)`
-Maps keys in `from` to keys in `to` when in insert mode.
-
-## syntax
-
-A `SyntaxRule` object may have these members:
-
-key | type | doc
---- | --- | ---
-`keyword` | `[Pattern]` | all keyword patterns
-`symbol` | `[Pattern]` | all symbol patterns
-`type` | `[Pattern]` | all type patterns
-`literal` | `[Pattern]` | all literal patterns
-`string` | `[Pattern]` | all string patterns
-`comment` | `[Pattern]` | all comment patterns
-`text` | `[Pattern]` | patterns that match regular text in a syntax
-
-Note that syntax tokens are always matched in the order above.
-
-#### `syntax.rules(glob: Glob, rules: SyntaxRules)`
-Creates a new syntax that will be used when a buffer's path matches `glob`.
-The syntax is defined by the `rules` object.
-
-## glob
-
-#### `glob.compile(pattern: string) -> Glob`
-Compiles a pattern into a `Glob` object.
-
-#### `glob.matches(glob: Glob, path: string) -> bool`
-Returns true if `glob` matches `path`. False otherwise.
-
-## config
-
-`config` is a global object containing general config values.
-
-key | type | doc
---- | --- | ---
-`tab_size` | `integer` | size of a tab relative to space
-`indent_with_tabs` | `bool` | if false, the editor will indent with `tab_size` spaces
-`visual_empty` | `char` | the character that will be drawn to indicate end of buffer
-`visual_space` | `char` | the character that will be drawn in place of spaces
-`visual_tab_first` | `char` | the first character that will be drawn in place of a tab
-`visual_tab_repeat` | `char` | the character that will be drawn repeatedly in place of a tab until we read a tab stop
-`picker_max_height` | `integer` | max number of lines that are shown at a time when a picker ui is opened
-
-## theme
-
-`theme` is a global object containing theme color values.
-All colors have type `integer` and are encoded as RGB hex values as `0xRRGGBB`.
-
-key |  doc
---- | ---
-`background` | The color displayed behind the characters on the screen
-`highlight` | The color of search highlights that appear behind search matches. Also the cursor color while in insert mode
-`cursor` | The cursor color while in any mode except insert mode
-`token_whitespace` | All highlighted `whitespace` tokens have this color
-`token_text` | All highlighted `text` tokens have this color
-`token_comment` | All highlighted `comment` tokens have this color
-`token_keyword` | All highlighted `keyword` tokens have this color
-`token_type` | All highlighted `type` tokens have this color
-`token_symbol` | All highlighted `symbol` tokens have this color
-`token_string` | All highlighted `string` tokens have this color
-`token_literal` | All highlighted `literal` tokens have this color
 
 ## registers
 
