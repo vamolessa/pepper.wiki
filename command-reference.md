@@ -1,13 +1,13 @@
 These are builtin commands that can be used to interact with the editor besides its main code editing features.
 Keep in mind that some of these commands are intended for interactive use and some others for use in configuration files.
 
-### `help`
+## `help`
 Prints help about `<command-name>`.
 If <command-name> is not present, prints the name of all commands available.
 - alias: `h`
 - usage: `help [<command>]`
 
-### `try`
+## `try`
 Try executing commands without propagating errors.
 Then optionally executes commands if there was an error.
 - usage: `try { <commands...> } [catch { <commands...> }]`
