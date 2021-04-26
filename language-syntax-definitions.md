@@ -4,34 +4,31 @@ Pepper language syntax definitions are minimalistic.
 That is, it's just a collection of patterns for each token kind.
 These token kinds control which theme color to use when rendering that token.
 
-Here's an example of syntax definition for the lua language:
+Here's an example of syntax definition for the rust language:
 
-```lua
-syntax.rules("**/*.lua", {
-	keyword = {"and", "break", "do", "else", "elseif", "end", "for", "function", "if", "in", "local", "not", "or",
-		"repeat", "return", "then", "until", "while"},
-	symbol = {"+", "-", "*", "/", "%%", "^", "#", "<", ">", "=", "~", "%(", "%)", "%{", "%}", "%[", "%]", ";", ":",
-		",", "%.", "%.%.", "%.%.%."},
-  type = {},
-  literal = {"nil", "false", "true", "_G", "_ENV", "%d{%w%._}"},
-  string = {"'{(\\')!'.}", "\"{(\\\")!\".}", "%[%[{!(%]%]).}"},
-	comment = {"--{.}", "--%[%[{!(%]%]).$}"},
-	text = {"%a{%w_}", "_{%w_}"},
-})
+```
+syntax "**/*.rs" {
+	keywords = {fn|let|const|if|else|match|while|for|break|continue|return|mod|use|as|in|enum|struct|trait|impl|where|mut|ref|pub|unsafe}
+	types = {bool|u8|u16|u32|u64|usize|i8|i16|i32|i64|isize|f32|f64|str|char|%u{%w_}}
+	symbols = {%(|%)|%[|%]|%{|%}|:|;|,|=|<|>|+|-|/|*|%%|%!|?|&|%||@}
+	literals = {true|false|self|'\.{!'.}|'.'|b'\.{!'.}|b'.'|%d{%w%._}|'%a{%w_}}
+	strings = {"{(\")!".}|b"{(\")!".}}
+	comments = {//{.}|/*{!(*/).$}}
+}
 ```
 
 Note that when pepper is loading a new syntax definition, it will always loads the token patterns in the same order:
 - keywords
-- symbol
-- type
-- literal
-- string
-- comment
-- text
+- types
+- symbols
+- literals
+- strings
+- comments
+- texts
 
 Also, if a syntax can't match a token kind to a text slice, it will assume `text` kind which is used for normal text.
-So in theory, when defining a syntax definition, you can skip defining a pattern for the `text` token kind. However,
-for performance reasons it's a good practice to give it a pattern because it lets the tokenizer skip more characters at once.
+So in theory, when defining a syntax definition, you can skip defining a pattern for the `texts` token kind.
+The default pattern for text tokens is `%a{%w_}|_{%w_}` which is the rule most languages use for their identifiers.
 
 ## token patterns
 Pepper uses it's own syntax to define patterns. It's inspired by both lua patterns and simple regexes, however the
@@ -64,6 +61,7 @@ syntax was designed so it's simpler to compile and the interpreter is not recurs
 | `( ... )` | matches a sequence of subpatterns |
 | `(! ... )` | matches anything except this sequence of subpatterns |
 | `{ ... }` | tries to match any of these subpatterns as much as possible |
+| `<pipe>` | if what came before it fails, try again from the beginning with the new pattern to the right kinda like an 'or' |
 
 ### group subpatterns `[ ... ]`
 This will try to match each subpattern inside the brackets in declaration order.
