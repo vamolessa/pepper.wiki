@@ -17,7 +17,8 @@ syntax "**/*.rs" {
 }
 ```
 
-Note that when pepper is loading a new syntax definition, it will always loads the token patterns in the same order:
+Note that it's not possible to break a pattern in multiple lines and a new syntax definition is loaded,
+the token pattern priorities are always:
 - keywords
 - types
 - symbols
