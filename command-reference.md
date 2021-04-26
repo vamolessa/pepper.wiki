@@ -192,7 +192,7 @@ Where `<token-kind>` is one of: `keywords`, `types`, `symbols`, `literals`, `str
 And `<pattern>` is the pattern that matches that kind of token.
 - usage: `syntax <glob> { <definition> }`
 
-More about syntax definitions [here](language-syntax-definitions).
+Read more about [language syntax definitions](language-syntax-definitions).
 
 ## `map`
 Creates a keyboard mapping for an editor mode.
