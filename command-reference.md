@@ -19,7 +19,29 @@ Defines a new macro command.
   - `-help=<help-text>` : the help text that shows when using `help` on this command
   - `-hidden` : whether this command is shown in completions or not
 
-## `request` (TODO)
+## `request`
+Register a request command for this client.
+The client needs to implement the editor protocol.
+Because of that, it only makes sense to use this if it's called from a custom client.
+- usage: `request [<flags>] <name>`
+- flags:
+  - `-help=<help-text>` : the help text that shows when using `help` with this command
+  - `-hidden` : whether this command is shown in completions or not
+
+
+## `copy-command`
+Sets the command to be used when copying text to clipboard.
+The copied text is written to stdin utf8 encoded.
+This is most useful on platforms that do not have an unique way to interact with the clipboard.
+If `<command>` is empty, no command is used.
+- usage: `copy-command <command>`
+
+## `paste-command`
+Sets the command to be used when pasting text from clipboard.
+The pasted text is read from stdout and needs to be utf8 encoded.
+This is most useful on platforms that do not have an unique way to interact with the clipboard.
+If `<command>` is empty, no command is used.
+- usage: `paste-command <command>`
 
 ## `spawn`
 Spawns a new process and then optionally executes commands on its output.
