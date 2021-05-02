@@ -91,7 +91,8 @@ It's also from where you do most of code navigation and seleciton manipulation.
 | `<`, `>` | indent/dedent selected lines |
 | `y` | copy selected text to clipboard |
 | `Y` | delete selected text and paste from clipboard |
-| `<c-y><char>` | delete selected text and paste what is on register `<char>` |
+| `<c-y><lowercase-char>` | copy selected text to register `<char>` |
+| `<c-y><uppercase-char>` | delete selected text and paste the contents of register `<char>` |
 | `u`, `U` | undo/redo |
 
 | binding | expands to | action |
