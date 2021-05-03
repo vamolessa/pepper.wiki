@@ -112,9 +112,7 @@ Prints arguments to the status bar.
 
 ## `source`
 Loads a source file and execute its commands.
-- usage: `source [<flags>] <path>`
-- flags:
-  - `-project` : interprets `<path>` as relative to the editor's current directory (usually a project folder)
+- usage: `source <path>`
 
 ## `open`
 Opens a buffer up for editting.
