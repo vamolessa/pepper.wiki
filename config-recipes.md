@@ -52,11 +52,11 @@ Its output will be printed to the status bar.
 
 ```
 macro run-shell {
-    read-line -prompt="!" COMMAND {
-         spawn COMMAND OUTPUT {
-             print OUTPUT
-         }
-    }
+	read-line -prompt="!" COMMAND {
+		spawn COMMAND OUTPUT {
+			print OUTPUT
+		}
+	}
 }
 map -normal ! :<space>run-shell<enter>
 ```
@@ -87,10 +87,25 @@ Then you can use pepper's builtin `gf` to jump to a filepath under the cursor.
 ```
 macro rg PATTERN {
 	open -no-history -no-save -no-word-database "rg-find-results.refs"
-	execute-keys "<esc>aad"
+	execute-keys <esc>aad # clean the whole buffer
 	replace-with-output -split-on-byte=10 "rg --line-number --path-separator / --no-ignore-global PATTERN"
 }
 ```
 
 **NOTE**: you also use the flag `-auto-close` for the [`open`](command-reference#open) command.
 This will automatically close the ripgrep results buffer once you jump out of it.
+
+## simple buffer format (rustfmt)
+This command will send the entire buffer's content to [rustfmt](https://github.com/rust-lang/rustfmt) (but it works for any other code formatter).
+Then it will replace the buffer's content with its output.
+The `ff` keybind will trigger the command while in normal mode.
+
+```
+macro format {
+	execute-keys <esc>aa # selec the whole buffer
+	replace-with-output -pipe "rustfmt"
+}
+map -normal ff :<space>format<enter>
+```
+
+**NOTE**: this command may be most useful when defined from a project config since you probably want to use a different formatter per project.
