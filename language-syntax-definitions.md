@@ -4,18 +4,16 @@ Pepper language syntax definitions are minimalistic.
 That is, it's just a collection of patterns for each token kind.
 These token kinds control which theme color to use when rendering that token.
 
-Here's an example of syntax definition for the rust language:
+Here's an example of syntax definition for the lua language:
 
 ```
-syntax "**/*.rs" {
-	keywords = {fn|let|const|static|if|else|match|loop|while|for|break|continue|return|mod|use|as|in|enum|struct|trait|impl|where|mut|ref|pub|unsafe|extern}
-	types = {bool|u8|u16|u32|u64|usize|i8|i16|i32|i64|isize|f32|f64|str|char|%u{%w_}}
-	symbols = {%(|%)|%[|%]|%{|%}|:|;|,|=|<|>|+|-|/|*|%%|%!|?|&|%||@}
-	literals = {true|false|self|'\.{!'.}|'.'|b'\.{!'.}|b'.'|%d{%w%._}|'%a{%w_}}
-	strings = {"{(\")!".}|b"{(\")!".}}
-	comments = {//{.}|/*{!(*/).$}}
+syntax "**/*.lua" {
+	keywords = {and|break|do|else|elseif|end|for|function|if|in|local|not|or|repeat|return|then|until|while}
+	symbols = {+|-|*|/|%%|^|#|<|>|=|~|%(|%)|%{|%}|%[|%]|;|:|,|%.|%.%.|%.%.%.}
+	literals = {nil|false|true|_G|_ENV|%d{%w%._}}
+	strings = {'{(\')!'.}|"{(\")!".}|%[%[{!(%]%]).}}
+	comments = {--{.}|--%[%[{!(%]%]).$}}
 }
-lsp "**/*.rs" "rust-analyzer" -log=rust-analyzer-log
 ```
 
 You can see a full example of language definitions that [come out-of-the-box](https://github.com/vamolessa/pepper/tree/master/src/default_config.pp).
