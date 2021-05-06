@@ -7,30 +7,35 @@ Since pepper does not try to load config files from a specific folder at startup
 the best way to emulate this is by creating an alias in your shell profile.
 
 ```
-alias pp='pepper -c ~/.config/pepper/init.pp'
+alias pp='pepper --config ~/.config/pepper/init.pp'
 ```
 
-With this, whenever you type `pp`, pepper will load with the configs you put inside the file `~/.config/pepper/init.pp`.
+With this, whenever you type `pp`, pepper will start with sourcing the configs you put inside the file `~/.config/pepper/init.pp`.
 This is better because you're in control over not only when pepper loads configs from the disk but also from where it fetches them.
 
-## multi-file config
-It's possible to recursively load config files at startup by using the [`source`](command-reference#source) command.
-Then in your main `init.pp` you can do:
+### project config
+It's also easy to load, say, configs that are per project. If you determine that all of your projects that you wish to configure
+individually, will do so through a file named `project.pp` in its root, you can set your pepper alias:
+
 ```
+alias pp='pepper --config ~/.config/pepper/init.pp --try-config project.pp'
+```
+
+The only difference from `--try-config` to `--config` is that it won't report an error if the config file was not found.
+
+Both `--config` and `--try-config` are repeatable and can be used to load configs from files in different locations. The files are sourced in the order they appear in the command line.
+
+### multi-file config
+It's possible to recursively load config files from a config file by using the [`source`](command-reference#source) command.
+
+```
+# in your `init.pp`
+
 source "other-config.pp"
 source "some-other-config.pp"
 ```
 
-It's also possible to load project specific config files by using the `-project` flag:
-```
-# In your 'init.pp'.
-# 'try' is used to not produce an error in case the file does not exist.
-try {
-    source -project "project.pp"
-}
-```
-
-## simple keybindings
+## keybindings
 You can remap keys with the [`keymap`](command-reference#map) command.
 
 With this, you can hit `<c-s>` to save a buffer to a file:
@@ -38,6 +43,8 @@ With this, you can hit `<c-s>` to save a buffer to a file:
 # The <space> after ':' makes it so the 'save' command is not added to the command history
 map -normal <c-s> :<space>save<enter>
 ```
+
+If you wish to see all the keybindings that are created by default, you can see the builtin [default config](https://github.com/vamolessa/pepper/blob/master/src/default_config.pp).
 
 ## run program with `!`
 While in normal mode, you'll be able to enter 'run program' mode by pressing `!`.
