@@ -106,18 +106,14 @@ Insert new text to the current buffer.
 
 | keys | action |
 | --- | --- |
-| `<esc>` | enter normal mode |
+| `<esc>`, `<c-c>` | enter normal mode |
 | `<left>`, `<down>`, `<up>`, `<right>` | move cursors |
 | `<char>` | insert `<char>` to the left of every cursor |
-| `<backspace>`, `<delete>` | delete char backward/forward |
+| `<enter>`, `<c-m>` | insert line break to the left of every cursor |
+| `<backspace>`, `<c-h>` | delete char backward |
+| `<delete>` | delete char forward |
 | `<c-w>` | delete word backward |
 | `<c-n>`, `<c-p>` | apply next/previous completion |
-
-| binding | expands to | action |
-| --- | --- | --- |
-| `<c-c>` | `<esc>` | enter normal mode |
-| `<c-h>` | `<backspace>` | delete char backward |
-| `<c-m>` | `<enter>` | insert line break |
 
 ## command mode
 Perform actions not directly related to editing such as: open/save/close buffer, change settings, execute external programs, etc.
