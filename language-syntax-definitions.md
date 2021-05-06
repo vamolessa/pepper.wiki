@@ -18,7 +18,7 @@ syntax "**/*.rs" {
 lsp "**/*.rs" "rust-analyzer" -log=rust-analyzer-log
 ```
 
-You can see a full example of language definitions that I use in [my pepper config repository](https://github.com/vamolessa/pepper-config/tree/master/langs).
+You can see a full example of language definitions that [come out-of-the-box](https://github.com/vamolessa/pepper/tree/master/src/default-config.rs).
 
 Note that it's not possible to break a pattern in multiple lines and a new syntax definition is loaded,
 the token pattern priorities are always:
